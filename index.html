@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Quimigrate.AI — Immigration Forms, Prepared in Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   RESET + TOKENS
+══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#16a34a;--gd:#15803d;--gm:#22c55e;--gl:#4ade80;
+  --g1:#f0fdf4;--g2:#dcfce7;--g3:#bbf7d0;--g4:#86efac;
+  --ink:#071409;--ink2:#1c3a1e;--ink3:#3a5c3c;--ink4:#6a9e6c;--ink5:#9dc89f;
+  --bg:#f5fcf5;--bg2:#edf8ed;--white:#fff;
+  --r:12px;--r2:20px;--r3:28px;--r4:36px;
+  --sh1:0 2px 12px rgba(22,163,74,.12);
+  --sh2:0 6px 28px rgba(22,163,74,.16);
+  --sh3:0 12px 56px rgba(22,163,74,.2);
+  font-family:'Inter',sans-serif;color:var(--ink);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--g1)}
+::-webkit-scrollbar-thumb{background:var(--g4);border-radius:3px}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  height:68px;padding:0 6%;
+  display:flex;align-items:center;gap:2.5rem;
+  transition:background .4s,backdrop-filter .4s,border-color .4s,box-shadow .4s;
+  border-bottom:1px solid transparent;
+}
+#nav.solid{
+  background:rgba(245,252,245,.93);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom-color:rgba(187,247,208,.55);
+  box-shadow:0 2px 24px rgba(22,163,74,.06);
+}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;margin-right:auto;text-decoration:none;flex-shrink:0}
+.lmark{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--g),var(--gl));
+  box-shadow:0 2px 14px rgba(22,163,74,.42);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s;
+}
+.logo:hover .lmark{transform:scale(1.06) rotate(-3deg)}
+.ltext{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;color:var(--ink)}
+.ltext em{color:var(--g);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nl{font-size:.875rem;font-weight:500;color:var(--ink4);cursor:pointer;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;text-decoration:none;white-space:nowrap}
+.nl:hover,.nl.on{color:var(--g);border-bottom-color:var(--g)}
+.nbtn{
+  background:linear-gradient(135deg,var(--g),var(--gd));
+  color:#fff;padding:.58rem 1.45rem;border-radius:50px;
+  font-size:.84rem;font-weight:600;border:none;cursor:pointer;
+  box-shadow:0 2px 14px rgba(22,163,74,.36);
+  transition:transform .15s,box-shadow .2s;white-space:nowrap;
+}
+.nbtn:hover{transform:translateY(-1px);box-shadow:0 5px 22px rgba(22,163,74,.46)}
+/* hamburger */
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.ham span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+/* mobile drawer */
+#drawer{
+  position:fixed;top:68px;left:0;right:0;z-index:500;
+  background:rgba(245,252,245,.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--g3);
+  padding:1.5rem 6% 2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transform:translateY(-110%);transition:transform .35s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 8px 32px rgba(22,163,74,.1);
+}
+#drawer.open{transform:translateY(0)}
+#drawer .dnl{font-size:1rem;font-weight:500;color:var(--ink2);padding:.75rem 0;border-bottom:1px solid var(--g2);cursor:pointer}
+#drawer .dnl:last-of-type{border-bottom:none}
+#drawer .dbtn{width:100%;margin-top:.5rem}
+
+/* ══════════════════════════════════════════
+   PAGES
+══════════════════════════════════════════ */
+.pg{display:none}
+.pg.on{display:block;animation:scaleIn .4s cubic-bezier(.22,1,.36,1)}
+
+/* ══════════════════════════════════════════
+   SHARED ATOMS
+══════════════════════════════════════════ */
+.tag{display:inline-flex;align-items:center;gap:7px;background:var(--g2);color:var(--gd);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.32rem .95rem;border-radius:50px;border:1px solid var(--g3)}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--gm);animation:blink 2s infinite;flex-shrink:0}
+.H{font-family:'Sora',sans-serif;font-size:2.25rem;font-weight:700;color:var(--ink);line-height:1.2}
+.P{font-size:1rem;color:var(--ink4);line-height:1.82;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;padding:.88rem 1.9rem;border-radius:50px;font-size:.9rem;font-weight:600;border:none;cursor:pointer;box-shadow:var(--sh2);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh3)}
+.btn-o{background:transparent;color:var(--ink2);padding:.83rem 1.7rem;border-radius:50px;font-size:.9rem;font-weight:500;border:1.5px solid var(--g3);cursor:pointer;transition:all .2s}
+.btn-o:hover{border-color:var(--g);color:var(--g);background:var(--g1)}
+.ck{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tlink{color:var(--g);font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;background:none;border:none;transition:gap .15s}
+.tlink:hover{gap:.55rem}
+
+/* ══════════════════════════════════════════
+   HERO — ANIMATED GRADIENT BG
+══════════════════════════════════════════ */
+.hero-wrap{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;overflow:hidden;
+  padding-top:68px;
+}
+.hero-grad{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(-45deg,#f0fdf4,#dcfce7,#f5fcf5,#e8f8e8,#d1fae5,#f0fdf4);
+  background-size:400% 400%;
+  animation:gradMove 14s ease infinite;
+}
+.hero-orb1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.18) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;animation:float 8s ease-in-out infinite}
+.hero-orb2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(22,163,74,.1) 0%,transparent 70%);bottom:-80px;left:-80px;pointer-events:none;animation:float 10s ease-in-out infinite reverse}
+#particles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:5.5rem 6% 5rem;display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center;width:100%}
+.hero h1{font-family:'Sora',sans-serif;font-size:3.7rem;font-weight:800;color:var(--ink);line-height:1.08;letter-spacing:-.026em;margin:.95rem 0 1.3rem}
+.hero h1 .gr{background:linear-gradient(135deg,var(--g) 0%,#059669 30%,var(--gm) 70%,var(--gl) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:gradMove 6s ease infinite}
+.hero-p{font-size:1.08rem;color:var(--ink4);line-height:1.85;margin-bottom:2.2rem;font-weight:300;max-width:465px}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.trust-row{display:flex;gap:2.8rem}
+.tn{font-family:'Sora',sans-serif;font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,var(--g),var(--gm));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tl{font-size:.74rem;color:var(--ink5);margin-top:.1rem}
+/* floating pill on hero */
+.hero-pill{
+  position:absolute;top:28%;right:calc(50% - 540px + 20px);
+  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);
+  border-radius:50px;padding:.5rem 1rem;
+  border:1px solid var(--g3);box-shadow:var(--sh1);
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.78rem;font-weight:600;color:var(--gd);
+  animation:float 5s ease-in-out infinite;z-index:2;
+}
+.hero-pill svg{flex-shrink:0}
+
+/* CHAT CARD */
+.chat-card{background:rgba(255,255,255,.9);backdrop-filter:blur(24px);border-radius:24px;border:1px solid rgba(187,247,208,.85);box-shadow:0 16px 80px rgba(22,163,74,.14),0 2px 20px rgba(0,0,0,.04);overflow:hidden;animation:float 7s ease-in-out infinite}
+.ch-top{background:linear-gradient(135deg,var(--g1),var(--g2));padding:1rem 1.3rem;border-bottom:1px solid var(--g3);display:flex;align-items:center;gap:.85rem}
+.ch-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 2px 10px rgba(22,163,74,.38)}
+.ch-nm{font-size:.875rem;font-weight:700;color:var(--ink)}
+.ch-st{font-size:.72rem;color:var(--g);display:flex;align-items:center;gap:5px;margin-top:1px}
+.ch-st::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gm);flex-shrink:0;animation:blink 1.8s infinite}
+.ch-msgs{padding:1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.bai{background:var(--g2);color:var(--ink2);padding:.75rem 1rem;border-radius:14px 14px 14px 3px;font-size:.82rem;line-height:1.62;max-width:90%;align-self:flex-start}
+.bus{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;padding:.75rem 1rem;border-radius:14px 14px 3px 14px;font-size:.82rem;line-height:1.62;max-width:80%;align-self:flex-end;box-shadow:0 2px 10px rgba(22,163,74,.28)}
+.bsys{background:var(--g1);border:1px solid var(--g3);padding:.62rem 1rem;border-radius:10px;font-size:.76rem;color:var(--gd);display:flex;align-items:center;gap:.5rem}
+.ch-typing{display:flex;align-items:center;gap:4px;padding:.4rem 1rem .2rem;align-self:flex-start}
+.ch-typing span{width:6px;height:6px;border-radius:50%;background:var(--g4);animation:blink 1.2s infinite}
+.ch-typing span:nth-child(2){animation-delay:.2s}
+.ch-typing span:nth-child(3){animation-delay:.4s}
+.ch-bar{padding:.85rem 1.3rem;border-top:1px solid var(--g3);background:var(--g1);display:flex;align-items:center;gap:.6rem}
+.ch-mock{flex:1;background:#fff;border:1.5px solid var(--g3);border-radius:50px;padding:.5rem 1.1rem;font-size:.8rem;color:var(--ink5)}
+.ch-send{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gd));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(22,163,74,.32);flex-shrink:0;cursor:pointer;transition:transform .15s}
+.ch-send:hover{transform:scale(1.08)}
+.ch-prog{padding:.7rem 1.3rem;border-top:1px solid var(--g3);display:flex;align-items:center;gap:.8rem;font-size:.72rem}
+.pr-lbl{color:var(--ink4);flex-shrink:0}
+.pr-trk{flex:1;height:5px;background:var(--g3);border-radius:3px;overflow:hidden}
+.pr-fill{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gl));border-radius:3px;transition:width 2s cubic-bezier(.22,1,.36,1)}
+.pr-pct{color:var(--g);font-weight:700;flex-shrink:0}
+
+/* ══════════════════════════════════════════
+   LOGO BAR (social proof)
+══════════════════════════════════════════ */
+.logo-bar{background:var(--white);border-top:1px solid rgba(187,247,208,.5);border-bottom:1px solid rgba(187,247,208,.5);padding:1.5rem 6%;overflow:hidden}
+.logo-bar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:3rem;justify-content:center;flex-wrap:wrap}
+.logo-bar p{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink5);white-space:nowrap}
+.lb-item{display:flex;align-items:center;gap:.5rem;opacity:.5;transition:opacity .2s;filter:grayscale(1)}
+.lb-item:hover{opacity:.8;filter:grayscale(.4)}
+.lb-item span{font-size:.85rem;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
+
+/* ══════════════════════════════════════════
+   STATS BAND
+══════════════════════════════════════════ */
+.stats-band{background:linear-gradient(135deg,#0f5c27 0%,var(--g) 55%,var(--gm) 100%);padding:3.25rem 6%;position:relative;overflow:hidden}
+.stats-band::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.stats-band::after{content:'';position:absolute;bottom:-80px;left:20%;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.04)}
+.stats-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;position:relative;z-index:1}
+.stat-item{padding:1.25rem}
+.stat-n{font-family:'Sora',sans-serif;font-size:2.6rem;font-weight:800;color:#fff;line-height:1}
+.stat-l{font-size:.8rem;color:rgba(255,255,255,.75);margin-top:.45rem}
+
+/* ══════════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════════ */
+.how{background:var(--bg2);padding:6rem 6%}
+.sec-hd{text-align:center;margin-bottom:3.75rem}
+.sec-hd .H{margin:.8rem 0 .75rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1180px;margin:0 auto;position:relative}
+/* connector line between steps */
+.steps::before{content:'';position:absolute;top:72px;left:calc(16.66% + 1rem);right:calc(16.66% + 1rem);height:2px;background:linear-gradient(90deg,var(--g3),var(--g4),var(--g3));z-index:0}
+.step{background:#fff;border-radius:var(--r3);padding:2.35rem;border:1px solid rgba(187,247,208,.8);position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s;z-index:1}
+.step::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g),var(--gl));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.step:hover::after{transform:scaleX(1)}
+.step:hover{box-shadow:0 12px 44px rgba(22,163,74,.16);transform:translateY(-5px)}
+.sno{font-family:'Sora',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:1.25rem;display:flex;align-items:center;gap:.55rem}
+.sno-dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));color:#fff;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--sh1)}
+.sico{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;margin-bottom:1.35rem;border:1px solid var(--g3);transition:background .2s,transform .2s}
+.step:hover .sico{background:linear-gradient(135deg,var(--g2),var(--g3));transform:scale(1.05)}
+.step h3{font-size:1.07rem;font-weight:700;color:var(--ink);margin-bottom:.5rem}
+.step p{font-size:.875rem;color:var(--ink4);line-height:1.74}
+
+/* ══════════════════════════════════════════
+   FEATURES
+══════════════════════════════════════════ */
+.features{padding:6rem 6%}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;max-width:1180px;margin:0 auto 1.6rem}
+.fc{background:#fff;border-radius:var(--r2);padding:1.9rem;border:1px solid rgba(187,247,208,.7);transition:box-shadow .3s,transform .3s;position:relative;overflow:hidden;cursor:default}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(22,163,74,.03),transparent);opacity:0;transition:opacity .3s}
+.fc:hover::before{opacity:1}
+.fc:hover{box-shadow:0 10px 38px rgba(22,163,74,.13);transform:translateY(-3px)}
+.fc-ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;border:1px solid var(--g3);transition:transform .2s}
+.fc:hover .fc-ico{transform:scale(1.08) rotate(-4deg)}
+.fc h3{font-size:.97rem;font-weight:700;color:var(--ink);margin-bottom:.48rem}
+.fc p{font-size:.855rem;color:var(--ink4);line-height:1.74}
+
+/* ══════════════════════════════════════════
+   SPLIT SECTIONS
+══════════════════════════════════════════ */
+.split-sec{padding:5.5rem 6%;max-width:1180px;margin:0 auto}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center}
+.sp.rev{direction:rtl}
+.sp.rev>*{direction:ltr}
+.simg{border-radius:28px;overflow:hidden;line-height:0;position:relative;box-shadow:0 8px 48px rgba(22,163,74,.12)}
+.simg img{width:100%;height:395px;object-fit:cover;border-radius:28px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.simg:hover img{transform:scale(1.03)}
+.img-badge{position:absolute;bottom:20px;left:20px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-radius:14px;padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;border:1px solid var(--g3);box-shadow:0 4px 22px rgba(0,0,0,.1)}
+.ib-ico{width:36px;height:36px;border-radius:10px;background:var(--g2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ib-v{font-family:'Sora',sans-serif;font-size:.97rem;font-weight:800;color:var(--ink)}
+.ib-l{font-size:.7rem;color:var(--ink4)}
+.img-badge2{top:20px;left:auto;right:20px;bottom:auto}
+.stext .tag{margin-bottom:1.3rem;display:inline-flex}
+.stext .H{margin-bottom:.95rem}
+.stext .P{margin-bottom:1.55rem}
+.fl-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.1rem}
+.fl-list li{display:flex;align-items:center;gap:.78rem;font-size:.88rem;color:var(--ink3);font-weight:400}
+
+/* ══════════════════════════════════════════
+   PRICING
+══════════════════════════════════════════ */
+.pricing{background:var(--bg2);padding:6rem 6%}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;max-width:1120px;margin:0 auto}
+.price-card{background:#fff;border-radius:var(--r3);padding:2.35rem;border:1px solid rgba(187,247,208,.7);position:relative;transition:box-shadow .3s,transform .3s}
+.price-card:hover{box-shadow:0 12px 44px rgba(22,163,74,.14);transform:translateY(-4px)}
+.price-card.feat{background:linear-gradient(155deg,#0a4d1e 0%,var(--g) 50%,var(--gm) 100%);border:none;box-shadow:0 16px 60px rgba(22,163,74,.38)}
+.price-card.feat:hover{box-shadow:0 22px 70px rgba(22,163,74,.48);transform:translateY(-5px)}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.32rem .95rem;border-radius:50px;white-space:nowrap;box-shadow:0 2px 10px rgba(245,158,11,.4)}
+.pc-plan{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);margin-bottom:.65rem}
+.feat .pc-plan{color:rgba(255,255,255,.7)}
+.pc-price{font-family:'Sora',sans-serif;font-size:2.9rem;font-weight:800;color:var(--ink);line-height:1;margin-bottom:.35rem}
+.feat .pc-price{color:#fff}
+.pc-price span{font-size:1rem;font-weight:400;color:var(--ink4)}
+.feat .pc-price span{color:rgba(255,255,255,.65)}
+.pc-desc{font-size:.85rem;color:var(--ink4);margin-bottom:1.65rem;line-height:1.65}
+.feat .pc-desc{color:rgba(255,255,255,.8)}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:.68rem;margin-bottom:1.85rem}
+.pc-feats li{display:flex;align-items:center;gap:.7rem;font-size:.855rem;color:var(--ink3)}
+.feat .pc-feats li{color:rgba(255,255,255,.9)}
+.pc-feats li .ck{width:19px;height:19px}
+.feat .pc-feats li .ck{background:rgba(255,255,255,.22)}
+.pc-btn{width:100%;padding:.88rem;border-radius:50px;font-size:.9rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border:none;box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s}
+.pc-btn:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.feat .pc-btn{background:#fff;color:var(--g)}
+.pc-btn-o{width:100%;padding:.83rem;border-radius:50px;font-size:.9rem;font-weight:600;cursor:pointer;background:transparent;color:var(--ink2);border:1.5px solid var(--g3);transition:all .2s}
+.pc-btn-o:hover{border-color:var(--g);color:var(--g);background:var(--g1)}
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════ */
+.testi{padding:6rem 6%}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;max-width:1180px;margin:0 auto}
+.tc{background:#fff;border-radius:var(--r2);padding:1.9rem;border:1px solid rgba(187,247,208,.7);transition:box-shadow .3s,transform .25s;position:relative}
+.tc::before{content:'\201C';position:absolute;top:1.2rem;right:1.5rem;font-size:4rem;line-height:1;color:var(--g3);font-family:Georgia,serif;pointer-events:none}
+.tc:hover{box-shadow:0 10px 36px rgba(22,163,74,.12);transform:translateY(-3px)}
+.tc-stars{display:flex;gap:3px;margin-bottom:1.15rem}
+.tc-stars svg{width:14px;height:14px;fill:var(--gm)}
+.tc blockquote{font-size:.875rem;color:var(--ink4);line-height:1.8;font-style:italic;margin-bottom:1.45rem}
+.tc-auth{display:flex;align-items:center;gap:.9rem}
+.tc-av{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--g2);border:2px solid var(--g3);flex-shrink:0}
+.tc-av img{width:100%;height:100%;object-fit:cover}
+.tc-name{font-size:.875rem;font-weight:700;color:var(--ink)}
+.tc-role{font-size:.75rem;color:var(--ink5)}
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+.faq{background:var(--bg2);padding:6rem 6%}
+.faq-inner{max-width:800px;margin:3.5rem auto 0}
+.faq-item{background:#fff;border-radius:var(--r2);border:1px solid rgba(187,247,208,.7);overflow:hidden;margin-bottom:.75rem;transition:box-shadow .2s}
+.faq-item.open{box-shadow:var(--sh1)}
+.faq-q{width:100%;padding:1.3rem 1.55rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:none;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--ink);text-align:left}
+.faq-ico{width:30px;height:30px;border-radius:50%;background:var(--g1);border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .35s}
+.faq-item.open .faq-ico{background:var(--g);transform:rotate(45deg)}
+.faq-item.open .faq-ico svg{stroke:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.22,1,.36,1)}
+.faq-a-in{padding:0 1.55rem 1.3rem;font-size:.875rem;color:var(--ink4);line-height:1.8}
+
+/* ══════════════════════════════════════════
+   CTA BAND
+══════════════════════════════════════════ */
+.cta-sec{margin:0 6% 6rem;border-radius:36px;background:linear-gradient(-45deg,#0a4d1e,#16a34a,#0d7339,#22c55e);background-size:400% 400%;animation:gradMove 12s ease infinite;padding:5.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;top:-80px;right:-80px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.cta-sec::after{content:'';position:absolute;bottom:-100px;left:-100px;width:440px;height:440px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.cta-sec h2{font-family:'Sora',sans-serif;font-size:2.7rem;font-weight:800;color:#fff;margin-bottom:.8rem;letter-spacing:-.015em;position:relative;z-index:1}
+.cta-sec p{color:rgba(255,255,255,.82);font-size:1.02rem;margin-bottom:2.6rem;position:relative;z-index:1}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-w{background:#fff;color:var(--g);padding:.88rem 1.9rem;border-radius:50px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.14);display:inline-flex;align-items:center;gap:.45rem;transition:transform .2s,box-shadow .2s}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 7px 28px rgba(0,0,0,.2)}
+.btn-ow{background:rgba(255,255,255,.14);color:#fff;padding:.83rem 1.7rem;border-radius:50px;font-size:.9rem;font-weight:600;border:1.5px solid rgba(255,255,255,.38);cursor:pointer;transition:all .2s;backdrop-filter:blur(8px)}
+.btn-ow:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.7)}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{background:#fff;border-top:1px solid rgba(187,247,208,.55);padding:4rem 6% 2rem}
+.ft{max-width:1180px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3.5rem;margin-bottom:3rem}
+.ft-brand .logo-txt{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;color:var(--ink)}
+.ft-brand .logo-txt em{color:var(--g);font-style:normal}
+.ft-brand p{font-size:.875rem;color:var(--ink5);line-height:1.74;margin-top:.85rem;max-width:275px}
+.ft-col h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:1.1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.6rem}
+.ft-col a{font-size:.875rem;color:var(--ink5);text-decoration:none;cursor:pointer;transition:color .15s;display:inline-flex;align-items:center;gap:.3rem}
+.ft-col a:hover{color:var(--g)}
+.ft-bot{border-top:1px solid var(--g2);padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-bot p,.ft-bot a{font-size:.8rem;color:var(--ink5);text-decoration:none}
+.ft-bot a:hover{color:var(--g)}
+.soc{display:flex;gap:.65rem;margin-top:1rem}
+.sb{width:36px;height:36px;border-radius:9px;background:var(--g1);border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.sb:hover{background:var(--g2);border-color:var(--g4);transform:translateY(-2px);box-shadow:var(--sh1)}
+
+/* ══════════════════════════════════════════
+   ABOUT PAGE
+══════════════════════════════════════════ */
+.about-hero{padding:8rem 6% 4rem;max-width:860px;margin:0 auto;text-align:center}
+.about-hero .H{font-size:2.8rem;margin:.85rem 0 1.05rem}
+.asecs{max-width:940px;margin:0 auto;padding:0 6% 6rem;display:flex;flex-direction:column;gap:1.85rem}
+.acard{background:#fff;border-radius:var(--r3);padding:2.85rem;border:1px solid rgba(187,247,208,.7);box-shadow:0 2px 20px rgba(22,163,74,.05)}
+.acard h2{font-family:'Sora',sans-serif;font-size:1.55rem;font-weight:700;color:var(--ink);margin-bottom:1.3rem}
+.acard p{font-size:.95rem;color:var(--ink4);line-height:1.9;margin-bottom:1.05rem}
+.acard p:last-of-type{margin-bottom:0}
+/* timeline */
+.tl-wrap{display:flex;flex-direction:column}
+.tl-row{display:grid;grid-template-columns:14px 1fr;gap:1.6rem;padding-bottom:2.4rem;position:relative}
+.tl-row:last-child{padding-bottom:0}
+.tl-d{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));margin-top:5px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px var(--g2)}
+.tl-row:not(:last-child)::before{content:'';position:absolute;left:6px;top:20px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--g3),var(--g2))}
+.tl-yr{font-size:.72rem;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.32rem}
+.tl-ttl{font-size:.97rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.tl-desc{font-size:.875rem;color:var(--ink4);line-height:1.74}
+/* founder */
+.founder-g{display:grid;grid-template-columns:auto 1fr;gap:2.35rem;align-items:start}
+.f-av{width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--g2);border:3px solid var(--g3);flex-shrink:0;box-shadow:0 4px 18px rgba(22,163,74,.18)}
+.f-av img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* badges */
+.badge-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.55rem}
+.badge{display:flex;align-items:center;gap:.45rem;background:var(--g1);color:var(--gd);font-size:.75rem;font-weight:600;padding:.34rem .95rem;border-radius:50px;border:1px solid var(--g3);transition:background .15s,border-color .15s}
+.badge:hover{background:var(--g2);border-color:var(--g4)}
+
+/* ══════════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════════ */
+.contact-hero{padding:8rem 6% 3.75rem;max-width:740px;margin:0 auto;text-align:center}
+.contact-hero .H{font-size:2.8rem;margin:.85rem 0 1.05rem}
+.cwrap{max-width:740px;margin:0 auto;padding:0 6% 6rem}
+.form-card{background:#fff;border-radius:var(--r3);padding:2.85rem;border:1px solid rgba(187,247,208,.7);box-shadow:0 6px 44px rgba(22,163,74,.09)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:1.45rem}
+.fg{display:flex;flex-direction:column;gap:.46rem;margin-top:1.35rem}
+.fg:first-child{margin-top:0}
+label.fl{font-size:.8rem;font-weight:600;color:var(--ink2)}
+label.fl span{font-weight:400;color:var(--ink5)}
+.fi,.fsel,.fta{padding:.78rem 1.08rem;border-radius:var(--r);border:1.5px solid var(--g3);font-size:.9rem;font-family:inherit;color:var(--ink);background:#fff;transition:border .2s,box-shadow .2s;outline:none}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(22,163,74,.1)}
+.fsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236a9e6c' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:2.3rem;cursor:pointer;-webkit-appearance:none}
+.fta{resize:vertical;min-height:108px;line-height:1.68}
+.ferr{font-size:.78rem;color:#dc2626;display:none;margin-top:2px}
+.ferr.show{display:block}
+.fi.err,.fsel.err{border-color:#fca5a5;box-shadow:0 0 0 3px rgba(252,165,165,.2)}
+.sbtn{width:100%;margin-top:1.85rem;padding:1.08rem;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border:none;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;box-shadow:0 4px 22px rgba(22,163,74,.32);transition:transform .2s,box-shadow .2s}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 7px 30px rgba(22,163,74,.44)}
+.cinfo{background:var(--g1);border-radius:var(--r2);padding:1.85rem 2rem;border:1px solid var(--g3);margin-top:1.65rem;display:grid;grid-template-columns:1fr 1fr;gap:1.55rem}
+.ci{display:flex;gap:.9rem;align-items:flex-start}
+.ci-ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--g2),var(--g3));display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--g3)}
+.ci-lbl{font-size:.72rem;color:var(--ink5);margin-bottom:.2rem}
+.ci-val{font-size:.875rem;font-weight:600;color:var(--ink2)}
+.sw{display:none;text-align:center;padding:3.5rem 2rem}
+.sw.show{display:block;animation:rise .55s cubic-bezier(.22,1,.36,1)}
+.sw-c{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));border:2px solid var(--g3);display:flex;align-items:center;justify-content:center;margin:0 auto 1.65rem;box-shadow:0 4px 28px rgba(22,163,74,.2)}
+.sw h3{font-family:'Sora',sans-serif;font-size:1.55rem;font-weight:700;color:var(--ink);margin-bottom:.68rem}
+.sw p{font-size:.95rem;color:var(--ink4);line-height:1.8}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:3.75rem;padding:4rem 6%}
+  .hero h1{font-size:2.7rem}
+  .steps,.feat-grid,.testi-grid,.price-grid{grid-template-columns:1fr 1fr}
+  .sp,.sp.rev{grid-template-columns:1fr;direction:ltr}
+  .simg img{height:290px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .hero-pill{display:none}
+  .steps::before{display:none}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .ham{display:flex}
+  .hero h1{font-size:2.1rem}
+  .H{font-size:1.8rem}
+  .steps,.feat-grid,.testi-grid,.price-grid{grid-template-columns:1fr}
+  .fr2,.cinfo{grid-template-columns:1fr}
+  .cta-sec{margin:0 0 5rem;border-radius:0}
+  .cta-sec h2{font-size:2rem}
+  .ft-top{grid-template-columns:1fr}
+  .trust-row{gap:1.75rem}
+  .founder-g{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .hero-wrap{min-height:auto;padding-bottom:3rem}
+  .logo-bar-inner{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav id="nav">
+  <div class="logo" onclick="go('home')">
+    <div class="lmark">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+        <path d="M4 4l5 5-5 5M11 14h5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="ltext">Quimigrate<em>.AI</em></span>
+  </div>
+  <div class="nav-links">
+    <a class="nl on" id="nav-home" onclick="go('home')">Home</a>
+    <a class="nl" id="nav-about" onclick="go('about')">About Us</a>
+    <a class="nl" id="nav-contact" onclick="go('contact')">Contact Us</a>
+    <button class="nbtn" onclick="go('contact')">Get Started &#8594;</button>
+  </div>
+  <button class="ham" id="ham" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div id="drawer">
+  <div class="dnl" onclick="go('home');closeDrawer()">Home</div>
+  <div class="dnl" onclick="go('about');closeDrawer()">About Us</div>
+  <div class="dnl" onclick="go('contact');closeDrawer()">Contact Us</div>
+  <button class="btn dbtn" onclick="go('contact');closeDrawer()">Get Started &#8594;</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     HOME
+════════════════════════════════════════ -->
+<div class="pg on" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="hero-grad"></div>
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+    <canvas id="particles"></canvas>
+    <div class="hero-pill reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      98% form accuracy
+    </div>
+    <div class="hero-inner">
+      <div>
+        <span class="tag reveal"><span class="tdot"></span>AI-Powered Immigration Assistant</span>
+        <h1 class="hero h1 reveal d1">Immigration forms,<br><span class="gr">prepared in minutes</span></h1>
+        <p class="hero-p reveal d2">Quimigrate.AI is a conversational assistant that guides individuals and law firms through every USCIS form&#8202;&#8212;&#8202;validating answers in real time and assembling filing-ready packets automatically.</p>
+        <div class="hero-btns reveal d3">
+          <button class="btn" onclick="go('contact')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Launch the App
+          </button>
+          <button class="btn-o" onclick="go('about')">Learn more</button>
+        </div>
+        <div class="trust-row reveal d4">
+          <div><div class="tn" data-count="500" data-suffix="+">500+</div><div class="tl">Law firms onboarded</div></div>
+          <div><div class="tn" data-count="98" data-suffix="%">98%</div><div class="tl">Form accuracy rate</div></div>
+          <div><div class="tn" data-count="3" data-suffix=" min">3 min</div><div class="tl">Average form time</div></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="chat-card">
+          <div class="ch-top">
+            <div class="ch-av">AI</div>
+            <div>
+              <div class="ch-nm">Quimigrate.AI Assistant</div>
+              <div class="ch-st">Form I-130 &#8212; Petition for Alien Relative</div>
+            </div>
+          </div>
+          <div class="ch-msgs">
+            <div class="bai">Let&#39;s prepare your Form I-130. What is the petitioner&#39;s full legal name?</div>
+            <div class="bus">Maria Elena Rodriguez</div>
+            <div class="bai">Got it! What is the petitioner&#39;s date of birth? (MM/DD/YYYY)</div>
+            <div class="bus">03/15/1985</div>
+            <div class="bsys">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M2 8l4.5 4.5 8-8"/></svg>
+              Section A complete. Moving to beneficiary details&#8230;
+            </div>
+            <div class="bai">Perfect. What is the beneficiary&#39;s full legal name?</div>
+            <div class="ch-typing"><span></span><span></span><span></span></div>
+          </div>
+          <div class="ch-bar">
+            <div class="ch-mock">Type your message&#8230;</div>
+            <div class="ch-send">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+          <div class="ch-prog">
+            <span class="pr-lbl">I-130 Progress</span>
+            <div class="pr-trk"><div class="pr-fill" id="pf"></div></div>
+            <span class="pr-pct">42%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGO / TRUST BAR -->
+  <div class="logo-bar">
+    <div class="logo-bar-inner">
+      <p>Trusted by</p>
+      <div class="lb-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a5c3c" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>NovaBridge Legal</span>
+      </div>
+      <div class="lb-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a5c3c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        <span>Meridian Immigration</span>
+      </div>
+      <div class="lb-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a5c3c" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        <span>Chen Law Group</span>
+      </div>
+      <div class="lb-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a5c3c" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Apex Visa Counsel</span>
+      </div>
+      <div class="lb-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a5c3c" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Rivera &amp; Partners</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div class="stat-item reveal"><div class="stat-n" data-count="500" data-suffix="+">500+</div><div class="stat-l">Law firms using Quimigrate.AI</div></div>
+      <div class="stat-item reveal d1"><div class="stat-n" data-count="98" data-suffix="%">98%</div><div class="stat-l">Average form accuracy rate</div></div>
+      <div class="stat-item reveal d2"><div class="stat-n" data-count="50" data-suffix="+">50+</div><div class="stat-l">USCIS form types supported</div></div>
+      <div class="stat-item reveal d3"><div class="stat-n" data-count="12000" data-suffix="+">12,000+</div><div class="stat-l">Applications completed</div></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="sec-hd reveal">
+      <span class="tag"><span class="tdot"></span>How it works</span>
+      <h2 class="H">From conversation to filing<br>in three steps</h2>
+      <p class="P">No downloads, no spreadsheets &#8212; just a natural conversation<br>that becomes a complete, ready-to-file form.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal d1">
+        <div class="sno"><span class="sno-dot">1</span>Step One</div>
+        <div class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Start the conversation</h3>
+        <p>Open the chatbot and describe your immigration situation in plain language. No legal jargon &#8212; just tell your story and the AI takes it from there.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="sno"><span class="sno-dot">2</span>Step Two</div>
+        <div class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg></div>
+        <h3>Answer guided questions</h3>
+        <p>The AI asks the right follow-up questions, pulling exactly the information each form requires. Real-time validation catches every inconsistency instantly.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="sno"><span class="sno-dot">3</span>Step Three</div>
+        <div class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg></div>
+        <h3>Receive ready forms</h3>
+        <p>Download completed, attorney-reviewed forms ready for filing. Every field populated, every signature block flagged &#8212; ready to sign and submit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="sec-hd reveal">
+      <span class="tag"><span class="tdot"></span>Features</span>
+      <h2 class="H">Everything you need to file<br>with confidence</h2>
+      <p class="P">Built by immigration professionals who understand the stakes.<br>Every feature reduces errors, saves time, and lowers anxiety.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="fc reveal d1"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><h3>Smart form mapping</h3><p>Automatically maps answers to the correct USCIS fields, eliminating manual entry errors and missed questions across 50+ form types.</p></div>
+      <div class="fc reveal d2"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>Real-time validation</h3><p>Catches inconsistencies as you type &#8212; wrong dates, mismatched names, incomplete addresses flagged before they become a problem.</p></div>
+      <div class="fc reveal d3"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></div><h3>Document checklist</h3><p>Generates a personalised supporting-documents list tailored to your specific case type, visa category, and jurisdiction automatically.</p></div>
+    </div>
+    <div class="feat-grid">
+      <div class="fc reveal d1"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>Firm dashboard</h3><p>Centralised dashboard to track client cases, review drafts, assign staff, and manage submission deadlines across your entire practice.</p></div>
+      <div class="fc reveal d2"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Secure &amp; compliant</h3><p>AES-256 encryption end-to-end. SOC 2 aligned. We never sell or share client data. Attorney-client privilege protected by architecture.</p></div>
+      <div class="fc reveal d3"><div class="fc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Always available</h3><p>The chatbot works 24/7. Clients start their forms at midnight; attorneys review polished, error-free drafts in the morning ready to sign.</p></div>
+    </div>
+  </section>
+
+  <!-- SPLIT: FOR INDIVIDUALS -->
+  <section class="split-sec">
+    <div class="sp">
+      <div class="simg reveal">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=85&fit=crop" alt="Individual using immigration tool" loading="lazy"/>
+        <div class="img-badge">
+          <div class="ib-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div><div class="ib-v">12,000+</div><div class="ib-l">Individual applicants</div></div>
+        </div>
+      </div>
+      <div class="stext reveal d2">
+        <span class="tag"><span class="tdot"></span>For individuals</span>
+        <h2 class="H" style="margin:.9rem 0">Navigate immigration<br>on your own terms</h2>
+        <p class="P" style="margin-bottom:1.55rem">Whether you&#39;re filing for a green card, citizenship, or a visa extension, the chatbot guides you step by step. No expensive consultations just to figure out which box to check.</p>
+        <ul class="fl-list">
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Green card, citizenship &amp; visa extensions</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Plain-language guidance on every field</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Auto-generated document checklist</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Download filing-ready PDFs instantly</li>
+        </ul>
+        <button class="tlink" onclick="go('contact')">Try it free &#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT: LAW FIRMS -->
+  <section class="split-sec" style="padding-top:0">
+    <div class="sp rev">
+      <div class="stext reveal d1">
+        <span class="tag"><span class="tdot"></span>For law firms</span>
+        <h2 class="H" style="margin:.9rem 0">Scale your practice<br>without scaling staff</h2>
+        <p class="P" style="margin-bottom:1.55rem">Turn intake from a three-hour meeting into a twenty-minute chat. Paralegals review completed drafts instead of building them &#8212; managing more cases with the same team.</p>
+        <ul class="fl-list">
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Multi-client firm dashboard</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>White-label client intake portal</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Paralegal review &amp; annotation tools</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>CRM and case management integrations</li>
+        </ul>
+        <button class="tlink" onclick="go('contact')">Book a demo &#8594;</button>
+      </div>
+      <div class="simg reveal d2">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=85&fit=crop" alt="Law firm team reviewing cases" loading="lazy"/>
+        <div class="img-badge">
+          <div class="ib-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div><div class="ib-v">500+</div><div class="ib-l">Law firms trust us</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing">
+    <div class="sec-hd reveal">
+      <span class="tag"><span class="tdot"></span>Pricing</span>
+      <h2 class="H">Simple, transparent pricing</h2>
+      <p class="P">Start free. Scale as you grow. No hidden fees, no lock-in.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal d1">
+        <div class="pc-plan">Individual</div>
+        <div class="pc-price">Free<span>/mo</span></div>
+        <p class="pc-desc">Perfect for individuals preparing their own immigration forms at their own pace.</p>
+        <ul class="pc-feats">
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Up to 3 forms per month</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>AI guided form completion</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Document checklist</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>PDF export</li>
+        </ul>
+        <button class="pc-btn-o" onclick="go('contact')">Get started free</button>
+      </div>
+      <div class="price-card feat reveal d2">
+        <div class="pop-badge">&#11088; Most Popular</div>
+        <div class="pc-plan">Professional</div>
+        <div class="pc-price">$79<span>/mo</span></div>
+        <p class="pc-desc">For solo attorneys and small firms ready to scale without adding headcount.</p>
+        <ul class="pc-feats">
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Unlimited forms</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Up to 25 active clients</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Full firm dashboard</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Priority support</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>White-label intake portal</li>
+        </ul>
+        <button class="pc-btn" onclick="go('contact')">Start 30-day free trial</button>
+      </div>
+      <div class="price-card reveal d3">
+        <div class="pc-plan">Enterprise</div>
+        <div class="pc-price">Custom<span></span></div>
+        <p class="pc-desc">For mid-size and large firms with complex workflows and high-volume needs.</p>
+        <ul class="pc-feats">
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Unlimited clients &amp; staff seats</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Custom integrations &amp; API access</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>Dedicated account manager</li>
+          <li><span class="ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>SLA &amp; compliance package</li>
+        </ul>
+        <button class="pc-btn-o" onclick="go('contact')">Contact sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi">
+    <div class="sec-hd reveal">
+      <span class="tag"><span class="tdot"></span>Testimonials</span>
+      <h2 class="H">Trusted by attorneys<br>and applicants alike</h2>
+      <p class="P">Hear from the people who use Quimigrate.AI every day.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="tc reveal d1">
+        <div class="tc-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg></div>
+        <blockquote>"Quimigrate.AI cut my form prep time by 70%. My clients do the heavy lifting through the chatbot and I just review and file. It has completely transformed our practice."</blockquote>
+        <div class="tc-auth"><div class="tc-av"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=88&q=80&fit=crop&crop=face" alt="Sarah Chen"/></div><div><div class="tc-name">Sarah Chen</div><div class="tc-role">Immigration Attorney, Chen Law Group</div></div></div>
+      </div>
+      <div class="tc reveal d2">
+        <div class="tc-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg></div>
+        <blockquote>"The chatbot made it feel like talking to a friend who just happens to know immigration law. I filed my adjustment of status with complete confidence and zero stress."</blockquote>
+        <div class="tc-auth"><div class="tc-av"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=88&q=80&fit=crop&crop=face" alt="Anita Patel"/></div><div><div class="tc-name">Anita Patel</div><div class="tc-role">Individual Applicant &#8212; Green Card</div></div></div>
+      </div>
+      <div class="tc reveal d3">
+        <div class="tc-stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg></div>
+        <blockquote>"We process hundreds of H-1B petitions annually. Quimigrate.AI streamlined our intake across all offices. Consistently correct, compliant, and secure &#8212; all in one place."</blockquote>
+        <div class="tc-auth"><div class="tc-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&q=80&fit=crop&crop=face" alt="James Liu"/></div><div><div class="tc-name">James Liu</div><div class="tc-role">Corporate Immigration Counsel</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="sec-hd reveal" style="max-width:800px;margin-left:auto;margin-right:auto;margin-bottom:0">
+      <span class="tag"><span class="tdot"></span>FAQ</span>
+      <h2 class="H">Questions we get asked</h2>
+      <p class="P">Everything you need to know before getting started.</p>
+    </div>
+    <div class="faq-inner">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Is Quimigrate.AI a substitute for an immigration attorney?<div class="faq-ico"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></div></button>
+        <div class="faq-a"><div class="faq-a-in">No. Quimigrate.AI is a form preparation tool, not legal advice. It helps you fill out forms accurately and completely, but for complex legal strategy, representation, or advice specific to your situation, you should consult a qualified immigration attorney. Our law firm tier is designed to assist attorneys and paralegals &#8212; not replace them.</div></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q" onclick="toggleFaq(this)">Which USCIS forms does it support?<div class="faq-ico"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></div></button>
+        <div class="faq-a"><div class="faq-a-in">We currently support 50+ commonly used forms including I-130, I-485, I-765, I-131, I-140, N-400, DS-260, and more. Our team adds new forms regularly based on user demand. Contact us if you need a specific form not yet on the list.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" onclick="toggleFaq(this)">How is my data protected?<div class="faq-ico"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></div></button>
+        <div class="faq-a"><div class="faq-a-in">All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We are SOC 2 aligned and GDPR ready. We never sell or share client data with third parties, and we never use your data to train AI models. For law firms, our architecture is built to respect attorney-client privilege by design.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I start for free?<div class="faq-ico"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></div></button>
+        <div class="faq-a"><div class="faq-a-in">Yes. Our Individual plan is free forever for up to 3 forms per month with no credit card required. Our Professional and Enterprise plans come with a 30-day free trial so your firm can test the full feature set before committing to anything.</div></div>
+      </div>
+      <div class="faq-item reveal d4">
+        <button class="faq-q" onclick="toggleFaq(this)">How accurate is the AI?<div class="faq-ico"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg></div></button>
+        <div class="faq-a"><div class="faq-a-in">Our AI achieves a 98% field accuracy rate based on internal testing across thousands of real applications. It is trained on actual immigration case data and continuously updated when USCIS releases form revisions. We always recommend an attorney review before final submission for high-stakes cases.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-sec reveal">
+    <h2>Ready to streamline your<br>immigration workflow?</h2>
+    <p>Join hundreds of law firms and thousands of individuals who have replaced<br>hours of manual form prep with a simple, intelligent conversation.</p>
+    <div class="cta-btns">
+      <button class="btn-w" onclick="go('contact')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Get started free</button>
+      <button class="btn-ow" onclick="go('contact')">Book a demo</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <div class="logo" onclick="go('home')" style="margin-right:0">
+            <div class="lmark" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 4l5 5-5 5M11 14h5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="logo-txt">Quimigrate<em>.AI</em></span>
+          </div>
+          <p>AI-powered immigration form preparation for individuals and law firms. An evolution of Quimigrate.com.</p>
+          <div class="soc">
+            <div class="sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6a9e6c" stroke-width="2" stroke-linecap="round"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></div>
+            <div class="sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6a9e6c" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+            <div class="sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6a9e6c" stroke-width="2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div>
+          </div>
+        </div>
+        <div class="ft-col"><h4>Navigate</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('contact')">Contact Us</a></li></ul></div>
+        <div class="ft-col"><h4>Resources</h4><ul><li><a>Privacy Policy</a></li><li><a>Terms of Service</a></li><li><a>Documentation</a></li><li><a>Quimigrate.com &#8599;</a></li></ul></div>
+        <div class="ft-col"><h4>Connect</h4><ul><li><a>support@quimigrate.ai</a></li><li><a>Twitter / X</a></li><li><a>LinkedIn</a></li></ul></div>
+      </div>
+      <div class="ft-bot"><p>&#169; 2026 Quimigrate Technologies. All rights reserved.</p><a>Built with care in the United States</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<div class="pg" id="page-about">
+  <section class="about-hero">
+    <span class="tag"><span class="tdot"></span>Our story</span>
+    <h2 class="H" style="font-size:2.8rem;margin:.85rem 0 1.05rem">From Quimigrate<br>to Quimigrate.AI</h2>
+    <p class="P">We started by helping people navigate the complexity of immigration. Now we are bringing AI to the center of that mission &#8212; making form preparation faster, more accurate, and accessible to everyone.</p>
+  </section>
+  <div style="max-width:940px;margin:0 auto;padding:0 6% 2.75rem">
+    <div class="reveal" style="border-radius:28px;overflow:hidden;line-height:0;border:1px solid rgba(187,247,208,.7);box-shadow:0 8px 50px rgba(22,163,74,.1)">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1400&q=85&fit=crop" alt="Team" style="width:100%;height:420px;object-fit:cover" loading="lazy"/>
+    </div>
+  </div>
+  <div class="asecs">
+    <div class="acard reveal">
+      <h2>The evolution</h2>
+      <div class="tl-wrap">
+        <div class="tl-row"><div class="tl-d"></div><div><div class="tl-yr">2019</div><div class="tl-ttl">Quimigrate founded</div><div class="tl-desc">Built as a resource hub to help individuals make sense of USCIS forms, visa categories, and the immigration maze. Quickly adopted by solo attorneys seeking client-facing tools.</div></div></div>
+        <div class="tl-row"><div class="tl-d"></div><div><div class="tl-yr">2022</div><div class="tl-ttl">Form toolkit launch</div><div class="tl-desc">Released structured form preparation guides and document checklists. Thousands of users cut their prep time in half &#8212; but manual data entry remained a persistent pain point.</div></div></div>
+        <div class="tl-row"><div class="tl-d"></div><div><div class="tl-yr">2024</div><div class="tl-ttl">AI assistant &#8212; private beta</div><div class="tl-desc">Trained the first conversational model on real immigration case data. Beta users completed I-485 applications three times faster with a 98% field accuracy rate across the board.</div></div></div>
+        <div class="tl-row"><div class="tl-d"></div><div><div class="tl-yr">2025</div><div class="tl-ttl">Quimigrate.AI spins off</div><div class="tl-desc">The AI product graduates to its own platform to grow at the pace the technology demands, while the core Quimigrate suite continues serving the broader immigration community.</div></div></div>
+      </div>
+    </div>
+    <div class="acard reveal">
+      <h2>The founder</h2>
+      <div class="founder-g">
+        <div class="f-av"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=180&q=85&fit=crop&crop=face" alt="Founder"/></div>
+        <div>
+          <p>Our founder spent years at the intersection of immigration law and technology, watching talented attorneys lose hours to repetitive data entry and applicants miss deadlines because the process was simply too hard to navigate alone.</p>
+          <p>That frustration became the fuel for Quimigrate.AI. The mission is personal: immigration changes lives, and every form completed correctly and on time is someone&#39;s future made more certain. We build accordingly &#8212; with care, precision, and genuine respect for what is at stake.</p>
+        </div>
+      </div>
+    </div>
+    <div class="acard reveal">
+      <h2>Data privacy &amp; compliance</h2>
+      <p>Immigration data is among the most sensitive personal information anyone can share. We treat it that way. All data transmitted to and from Quimigrate.AI is encrypted in transit and at rest using AES-256. We do not sell, share, or use client data to train third-party models.</p>
+      <p>Our platform is built with USCIS, DOS, and DHS form standards as a baseline, and our compliance team monitors regulatory updates so your forms always reflect the most current requirements. Attorney-client privilege considerations are built into the firm dashboard by design.</p>
+      <div class="badge-row">
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>AES-256 encryption</span>
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>SOC 2 aligned</span>
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>USCIS compliant</span>
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>GDPR ready</span>
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>No data resale</span>
+        <span class="badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Privilege-aware</span>
+      </div>
+    </div>
+    <div style="text-align:center;padding:1rem 0 2rem">
+      <button class="btn" onclick="go('contact')">Get in touch &#8594;</button>
+    </div>
+  </div>
+  <footer><div class="ft"><div class="ft-bot" style="border-top:none;padding-top:0"><p>&#169; 2026 Quimigrate Technologies. All rights reserved.</p><a onclick="go('home')" style="cursor:pointer">&#8592; Back to home</a></div></div></footer>
+</div>
+
+<!-- ════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<div class="pg" id="page-contact">
+  <section class="contact-hero">
+    <span class="tag"><span class="tdot"></span>Law firm intake</span>
+    <h2 class="H" style="font-size:2.8rem;margin:.85rem 0 1.05rem">Let&#39;s work together</h2>
+    <p class="P">Fill in the form and our team will reach out within one business day to discuss your needs and walk you through onboarding.</p>
+  </section>
+  <div class="cwrap">
+    <div class="form-card reveal" id="fcard">
+      <div class="fr2">
+        <div class="fg"><label class="fl" for="fn">First name</label><input class="fi" type="text" id="fn" placeholder="Maria"/><span class="ferr" id="e-fn">Please enter your first name.</span></div>
+        <div class="fg"><label class="fl" for="ln">Last name</label><input class="fi" type="text" id="ln" placeholder="Gonzalez"/><span class="ferr" id="e-ln">Please enter your last name.</span></div>
+      </div>
+      <div class="fg"><label class="fl" for="em">Email address</label><input class="fi" type="email" id="em" placeholder="maria@lawfirm.com"/><span class="ferr" id="e-em">Please enter a valid email.</span></div>
+      <div class="fg"><label class="fl" for="ph">Phone number</label><input class="fi" type="tel" id="ph" placeholder="+1 (555) 000-0000"/><span class="ferr" id="e-ph">Please enter a phone number.</span></div>
+      <div class="fr2" style="margin-top:1.35rem">
+        <div class="fg" style="margin-top:0"><label class="fl" for="fsz">Firm size</label><select class="fsel" id="fsz"><option value="">Select&#8230;</option><option>Solo practitioner</option><option>Small (2&#8211;10 attorneys)</option><option>Medium (11&#8211;50 attorneys)</option><option>Large (50+ attorneys)</option></select><span class="ferr" id="e-fsz">Please select firm size.</span></div>
+        <div class="fg" style="margin-top:0"><label class="fl" for="cl">Monthly caseload</label><select class="fsel" id="cl"><option value="">Select&#8230;</option><option>1&#8211;10 cases</option><option>11&#8211;30 cases</option><option>31&#8211;100 cases</option><option>100+ cases</option></select><span class="ferr" id="e-cl">Please select a caseload range.</span></div>
+      </div>
+      <div class="fg"><label class="fl" for="msg">Anything else? <span>(optional)</span></label><textarea class="fta" id="msg" placeholder="e.g. specific form types, integrations, white-label needs&#8230;"></textarea></div>
+      <button class="sbtn" onclick="sub()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send request
+      </button>
+    </div>
+    <div class="cinfo reveal" id="cinfo">
+      <div class="ci"><div class="ci-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="ci-lbl">Email us</div><div class="ci-val">support@quimigrate.ai</div></div></div>
+      <div class="ci"><div class="ci-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="ci-lbl">Response time</div><div class="ci-val">Within one business day</div></div></div>
+      <div class="ci"><div class="ci-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="ci-lbl">Free trial</div><div class="ci-val">30 days, no card needed</div></div></div>
+      <div class="ci"><div class="ci-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="ci-lbl">Security</div><div class="ci-val">AES-256 &#183; SOC 2 aligned</div></div></div>
+    </div>
+    <div class="sw" id="sw">
+      <div class="sw-c"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M7 18l8 8 15-15" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Thank you &#8212; we&#39;ll be in touch!</h3>
+      <p>Your intake form was received. Expect to hear from our team within one business day.</p>
+    </div>
+  </div>
+  <footer><div class="ft"><div class="ft-bot" style="border-top:none;padding-top:0"><p>&#169; 2026 Quimigrate Technologies. All rights reserved.</p><a onclick="go('home')" style="cursor:pointer">&#8592; Back to home</a></div></div></footer>
+</div>
+
+<script>
+/* ── PAGE NAV ── */
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(a=>a.classList.remove('on'));
+  var pg=document.getElementById('page-'+id);
+  var nl=document.getElementById('nav-'+id);
+  if(pg)pg.classList.add('on');
+  if(nl)nl.classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(initReveal,60);
+  if(id==='home'){setTimeout(animProg,700);setTimeout(animCounts,500);}
+}
+
+/* ── STICKY NAV ── */
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('solid',window.scrollY>20);
+},{ passive:true });
+
+/* ── HAMBURGER / DRAWER ── */
+function toggleDrawer(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('drawer').classList.toggle('open');
+}
+function closeDrawer(){
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+/* ── SCROLL REVEAL ── */
+function initReveal(){
+  var els=document.querySelectorAll('.pg.on .reveal:not(.vis)');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis');});return;}
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){obs.observe(el);});
+}
+initReveal();
+
+/* ── PROGRESS BAR ── */
+function animProg(){var f=document.getElementById('pf');if(f)f.style.width='42%';}
+animProg();
+
+/* ── COUNTER ANIMATION ── */
+function animCounts(){
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseInt(el.dataset.count);
+    var suffix=el.dataset.suffix||'';
+    var start=performance.now();
+    var dur=1800;
+    function step(now){
+      var p=Math.min((now-start)/dur,1);
+      var ease=1-Math.pow(1-p,4);
+      var val=Math.floor(ease*target);
+      el.textContent=(val>=1000?(val/1000).toFixed(0)+'k':val)+suffix;
+      if(p<1){requestAnimationFrame(step);}
+      else{el.textContent=target>=1000?(target/1000).toFixed(0)+'k'+suffix:target+suffix;}
+    }
+    requestAnimationFrame(step);
+  });
+}
+animCounts();
+
+/* ── PARTICLE CANVAS ── */
+(function(){
+  var c=document.getElementById('particles');
+  if(!c)return;
+  var ctx=c.getContext('2d');
+  var W,H,dots=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  resize();
+  window.addEventListener('resize',function(){resize();init();});
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function init(){
+    dots=[];
+    var n=Math.floor((W*H)/16000);
+    for(var i=0;i<n;i++){
+      dots.push({x:rand(0,W),y:rand(0,H),r:rand(.6,2.4),vx:rand(-.15,.15),vy:rand(-.1,.1),o:rand(.2,.55)});
+    }
+  }
+  init();
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(function(d){
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(74,222,128,'+d.o+')';ctx.fill();
+      d.x+=d.vx;d.y+=d.vy;
+      if(d.x<0)d.x=W;if(d.x>W)d.x=0;
+      if(d.y<0)d.y=H;if(d.y>H)d.y=0;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  var item=btn.parentElement;
+  var ans=item.querySelector('.faq-a');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){
+    i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0';
+  });
+  if(!isOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+}
+
+/* ── FORM ── */
+function se(id,s){
+  var el=document.getElementById(id);
+  var er=document.getElementById('e-'+id);
+  if(s){el.classList.add('err');if(er)er.classList.add('show');}
+  else{el.classList.remove('err');if(er)er.classList.remove('show');}
+}
+function sub(){
+  var fn=document.getElementById('fn').value.trim();
+  var ln=document.getElementById('ln').value.trim();
+  var em=document.getElementById('em').value.trim();
+  var ph=document.getElementById('ph').value.trim();
+  var fsz=document.getElementById('fsz').value;
+  var cl=document.getElementById('cl').value;
+  var re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var ok=true;
+  se('fn',!fn);if(!fn)ok=false;
+  se('ln',!ln);if(!ln)ok=false;
+  se('em',!re.test(em));if(!re.test(em))ok=false;
+  se('ph',!ph);if(!ph)ok=false;
+  se('fsz',!fsz);if(!fsz)ok=false;
+  se('cl',!cl);if(!cl)ok=false;
+  if(!ok)return;
+  document.getElementById('fcard').style.display='none';
+  var ci=document.getElementById('cinfo');if(ci)ci.style.display='none';
+  document.getElementById('sw').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
